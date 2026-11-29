@@ -7,6 +7,7 @@
       title="{{ appName }}"
       [routerLink]="buttons[0].routerLink"
       [ngClass]="{ 'toolbar--actionable': !buttons[0].routeActive() }"
+      [attr.aria-label]="!buttons[0].routeActive() ? 'Application logo' : 'Activate home page'"
     />
 
     <span class="flex--full"></span>
@@ -15,7 +16,7 @@
 
     <span class="flex--full"></span>
 
-    <button mat-icon-button [matMenuTriggerFor]="mobileMenuTop">
+    <button mat-icon-button [matMenuTriggerFor]="mobileMenuTop" aria-label="Open menu">
       <mat-icon>menu</mat-icon>
     </button>
     <mat-menu #mobileMenuTop="matMenu">

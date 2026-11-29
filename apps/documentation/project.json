@@ -128,7 +128,7 @@
     "extract-i18n": {
       "executor": "@angular/build:extract-i18n",
       "options": {
-        "browserTarget": "documentation:build"
+        "buildTarget": "documentation:build"
       }
     },
     "lint": {
@@ -145,13 +145,13 @@
     "serve": {
       "configurations": {
         "production": {
-          "browserTarget": "documentation:build:production"
+          "buildTarget": "documentation:build:production"
         }
       },
       "continuous": true,
       "executor": "@nx/angular:dev-server",
       "options": {
-        "browserTarget": "documentation:build"
+        "buildTarget": "documentation:build"
       },
       "readyWhen": {
         "signal": true

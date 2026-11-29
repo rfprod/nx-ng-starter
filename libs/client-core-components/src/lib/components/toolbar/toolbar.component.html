@@ -1,5 +1,5 @@
 <mat-toolbar class="toolbar">
-  <button mat-icon-button (click)="toggleSidebar()">
+  <button mat-icon-button (click)="toggleSidebar()" aria-label="Toggle sidenav">
     <ng-container *ngTemplateOutlet="sidebarOpen ? sidebarOpenIcon : sidebarClosedIcon"></ng-container>
   </button>
 
@@ -9,7 +9,7 @@
 
   <span class="flex--full"></span>
 
-  <button mat-icon-button [matMenuTriggerFor]="mobileMenuBottom">
+  <button mat-icon-button [matMenuTriggerFor]="mobileMenuBottom" aria-label="Open menu">
     <mat-icon>more_vert</mat-icon>
   </button>
 

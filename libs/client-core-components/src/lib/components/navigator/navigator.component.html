@@ -2,6 +2,7 @@
   mat-icon-button
   (click)="back()"
   appTooltip="Back"
+  aria-label="Back"
   [flexibleConnectedPositions]="[
     {
       originX: 'center',
@@ -17,7 +18,8 @@
 <button
   mat-icon-button
   (click)="toggleSearch()"
-  appTooltip="Route navigator, CTRL + SHIFT + S"
+  appTooltip="Activate route navigator, CTRL + SHIFT + S"
+  aria-label="Activate route navigator, CTRL + SHIFT + S"
   [flexibleConnectedPositions]="[
     {
       originX: 'center',
@@ -36,6 +38,7 @@
   mat-icon-button
   (click)="forward()"
   appTooltip="Forward"
+  aria-label="Forward"
   [flexibleConnectedPositions]="[
     {
       originX: 'center',
