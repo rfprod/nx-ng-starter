@@ -8,5 +8,13 @@
   "exclude": ["**/test-setup.ts", "**/*.spec.ts", "*.mts"],
   "extends": "./tsconfig.json",
   "files": ["./src/main.ts", "./src/polyfills.ts"],
-  "include": ["./src/app/**/*.ts"]
+  "include": ["./src/app/**/*.ts"],
+  "references": [
+    {
+      "path": "../../libs/client-core/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/client-elements/tsconfig.lib.json"
+    }
+  ]
 }

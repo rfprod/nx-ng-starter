@@ -1,11 +1,11 @@
 @if (config$ | async; as config) {
   <div class="root">
     <mat-toolbar class="root__toolbar">
-      <button mat-icon-button disabled>
+      <button mat-icon-button disabled aria-label="Application Logo">
         <mat-icon>recycling</mat-icon>
       </button>
       <span class="flex--full"></span>
-      <button mat-icon-button [matMenuTriggerFor]="mobileMenuTop">
+      <button mat-icon-button [matMenuTriggerFor]="mobileMenuTop" aria-label="Open menu">
         <mat-icon>menu</mat-icon>
       </button>
       <mat-menu #mobileMenuTop="matMenu">
@@ -21,18 +21,20 @@
         </a>
       </mat-menu>
     </mat-toolbar>
+
     <mat-sidenav-container class="flex--full" [hasBackdrop]="false" [autosize]="true">
       <mat-sidenav #sidenav mode="side" [opened]="config.sidenavOpen">
         <app-documentation-md-reference-tree></app-documentation-md-reference-tree>
       </mat-sidenav>
       <mat-sidenav-content>
-        <div class="root__content">
+        <main class="root__content">
           <router-outlet></router-outlet>
-        </div>
+        </main>
       </mat-sidenav-content>
     </mat-sidenav-container>
+
     <mat-toolbar class="root__toolbar">
-      <button mat-icon-button (click)="sidenav.toggle()">
+      <button mat-icon-button (click)="sidenav.toggle()" aria-label="Toggle sidenav">
         @if (!sidenav.opened) {
           <mat-icon title="open sidenav"> flip_to_front </mat-icon>
         } @else {

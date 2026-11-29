@@ -13,7 +13,7 @@
         <mat-toolbar>
           <span class="separator"></span>
 
-          <button mat-icon-button (click)="fullScreen.toggle()">
+          <button mat-icon-button (click)="fullScreen.toggle()" aria-label="Toggle full screen mode">
             @if (fullScreen.enabled$()) {
               <mat-icon>close_fullscreen</mat-icon>
             } @else {
