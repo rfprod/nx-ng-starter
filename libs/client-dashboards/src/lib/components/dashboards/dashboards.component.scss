@@ -1,4 +1,11 @@
 :host {
   display: block;
   height: 100%;
+  overflow-y: hidden;
+}
+
+.content {
+  height: calc(100% - 40px);
+  max-height: calc(100% - 40px);
+  overflow-y: scroll;
 }

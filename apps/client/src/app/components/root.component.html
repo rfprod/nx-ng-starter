@@ -1,25 +1,29 @@
 <span class="root">
-  <app-navbar
-    class="root__toolbar"
-    [appName]="appName"
-    [logoSrc]="logoSrc$ | async"
-    (navButtonClicked)="navButtonClick()"
-    (navigatedBack)="navigateBack()"
-    (navigatedForward)="navigateForward()"
-  ></app-navbar>
+  <header>
+    <app-navbar
+      class="root__toolbar"
+      [appName]="appName"
+      [logoSrc]="logoSrc$ | async"
+      (navButtonClicked)="navButtonClick()"
+      (navigatedBack)="navigateBack()"
+      (navigatedForward)="navigateForward()"
+    ></app-navbar>
+  </header>
 
   <main class="root__content">
     <app-content></app-content>
   </main>
 
-  <app-toolbar
-    class="root__toolbar"
-    [version]="version"
-    [sidebarOpen]="sidebarOpen$ | async"
-    [chatbotOpen]="chatbotOpen$ | async"
-    [darkThemeEnabled]="darkThemeEnabled$ | async"
-    (chatbotToggled)="toggleChatbot($event)"
-    (sidebarToggled)="toggleSidebar()"
-    (themeToggled)="toggleTheme($event)"
-  ></app-toolbar>
+  <footer>
+    <app-toolbar
+      class="root__toolbar"
+      [version]="version"
+      [sidebarOpen]="sidebarOpen$ | async"
+      [chatbotOpen]="chatbotOpen$ | async"
+      [darkThemeEnabled]="darkThemeEnabled$ | async"
+      (chatbotToggled)="toggleChatbot($event)"
+      (sidebarToggled)="toggleSidebar()"
+      (themeToggled)="toggleTheme($event)"
+    ></app-toolbar>
+  </footer>
 </span>

@@ -8,7 +8,17 @@ interface IStyleConfiguration {
   bottom: string;
 }
 
-/** Full screen directive. */
+/**
+ * Full screen directive.
+ *
+ * @note The directive must be attached to a element that contains at least
+ * one child that should be displayed in the full-screen mode.
+ *
+ * @example
+ * <div appFullScreen #fullScreen="fullScreen">
+ *   <table mat-table [dataSource]="dataSource()">
+ * </div>
+ */
 @Directive({
   selector: '[appFullScreen]',
   exportAs: 'fullScreen',
@@ -19,6 +29,9 @@ export class AppFullScreenDirective {
 
   /** Original styles of the component. */
   private readonly originalStyles = signal<IStyleConfiguration | null>(null);
+
+  /** Original height of the child component. */
+  private readonly originalChildHeight = signal<string | null>(null);
 
   /** Full screen state. */
   public readonly enabled$ = signal(false);
@@ -36,6 +49,11 @@ export class AppFullScreenDirective {
       bottom: el.style.bottom,
     };
     this.originalStyles.set(styles);
+
+    const child = el.children.item(0);
+    if (child !== null && child instanceof HTMLElement) {
+      this.originalChildHeight.set(child.style.height);
+    }
   }
 
   /**
@@ -51,6 +69,15 @@ export class AppFullScreenDirective {
       el.style.top = styles.top;
       el.style.bottom = styles.bottom;
       this.originalStyles.set(null);
+
+      const child = el.children.item(0);
+      if (child !== null && child instanceof HTMLElement) {
+        const height = this.originalChildHeight();
+        if (height !== null) {
+          child.style.height = height;
+          this.originalChildHeight.set(null);
+        }
+      }
     }
   }
 
@@ -60,10 +87,15 @@ export class AppFullScreenDirective {
    */
   private setStyles(el: HTMLElement) {
     el.style.width = '100vw';
-    el.style.height = '100vw';
+    el.style.height = '100vh';
     el.style.position = 'fixed';
     el.style.top = '0';
     el.style.bottom = '0';
+
+    const child = el.children.item(0);
+    if (child !== null && child instanceof HTMLElement) {
+      child.style.height = '100vh';
+    }
   }
 
   /** Toggle full screen. */
