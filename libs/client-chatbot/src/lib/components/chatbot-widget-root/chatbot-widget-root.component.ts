@@ -1,6 +1,8 @@
-import { ChangeDetectionStrategy, Component, computed, HostListener, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, HostBinding, HostListener, inject, signal } from '@angular/core';
 import { FormBuilder } from '@angular/forms';
+import { chatbotAction, IChatbotState } from '@app/client-store-chatbot';
 import { AppElizaService, IChatMessage } from '@app/client-util-eliza';
+import { Store } from '@ngrx/store';
 
 @Component({
   selector: 'app-chatbot-widget-root',
@@ -10,6 +12,8 @@ import { AppElizaService, IChatMessage } from '@app/client-util-eliza';
   standalone: false,
 })
 export class AppChatbotWidgetRootComponent {
+  @HostBinding('class.basic') public basic = true;
+
   private readonly fb = inject(FormBuilder);
 
   private readonly eliza = inject(AppElizaService);
@@ -17,6 +21,8 @@ export class AppChatbotWidgetRootComponent {
   public readonly messages$ = this.eliza.messages$;
 
   private readonly nextUserMessage$ = signal<IChatMessage | null>(null);
+
+  public readonly store = inject(Store<IChatbotState>);
 
   public readonly respond$ = computed(async () => {
     const message = this.nextUserMessage$();
@@ -52,6 +58,10 @@ export class AppChatbotWidgetRootComponent {
   public botResponse(text: string) {
     const message: IChatMessage = { bot: true, text };
     this.eliza.nextMessage(message);
+  }
+
+  public close(): void {
+    this.store.dispatch(chatbotAction.close());
   }
 
   @HostListener('window:keyup', ['$event'])

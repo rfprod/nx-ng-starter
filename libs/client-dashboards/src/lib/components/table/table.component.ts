@@ -1,14 +1,8 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 
 import type { IDashboardTableConfig } from '../../interfaces/table-config.interface';
+import { ITableData } from '../../interfaces/table-data.interface';
 import { AppTableBase } from '../_base/table/table.base';
-
-export interface IPeriodicElement {
-  name: string;
-  position: number;
-  weight: number;
-  symbol: string;
-}
 
 @Component({
   selector: 'app-table',
@@ -17,18 +11,12 @@ export interface IPeriodicElement {
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: false,
 })
-export class AppTableComponent<T> extends AppTableBase<T> {
+export class AppTableComponent<T = ITableData> extends AppTableBase<T> {
   @Input() public override set config(config: IDashboardTableConfig<T>) {
     super.config = config;
   }
 
   constructor() {
     super();
-  }
-
-  public optionSelected(value: string): void {
-    /**
-     * @todo Implement this method.
-     */
   }
 }
