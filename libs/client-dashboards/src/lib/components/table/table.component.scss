@@ -1,1 +1,30 @@
 @use '../_base/table/table.base';
+
+.detail-row {
+  height: 0;
+}
+
+.record-detail {
+  display: flex;
+  min-height: 0;
+
+  &__wrapper {
+    display: grid;
+    grid-template-rows: 0fr;
+    grid-template-columns: 100%;
+    overflow: hidden;
+    transition: grid-template-rows 225ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    &--expanded {
+      grid-template-rows: 1fr;
+    }
+  }
+}
+
+.record-description {
+  padding: 16px;
+
+  &--attribution {
+    opacity: 0.5;
+  }
+}

@@ -1,11 +1,22 @@
 :host {
   position: absolute;
   right: 0;
-  bottom: 0;
+  bottom: 61px;
   display: block;
   width: 250px;
   max-height: 60vh;
   padding: 16px;
+  border: 1px solid;
+}
+
+.title {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+
+  &--divider {
+    flex: 1 1 auto;
+  }
 }
 
 .messages-list {

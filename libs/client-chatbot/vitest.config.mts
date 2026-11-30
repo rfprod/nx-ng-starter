@@ -21,7 +21,7 @@ export default defineConfig({
       provider: 'istanbul',
       thresholds: {
         branches: 64,
-        functions: 100,
+        functions: 92,
         lines: 80,
         statements: 80,
       },

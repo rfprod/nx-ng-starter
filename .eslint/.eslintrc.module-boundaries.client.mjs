@@ -155,6 +155,7 @@ export const constraints = [
       'scope:client-directives',
       'scope:client-material',
       'scope:client-store',
+      'scope:client-store-chatbot',
       'scope:client-translate',
       'scope:client-testing-unit',
       'scope:client-util-eliza',

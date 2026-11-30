@@ -1,6 +1,9 @@
-<h3>
-  Chatbot <button mat-icon-button (click)="resetBot()" aria-label="Refresh"><mat-icon>refresh</mat-icon></button>
-</h3>
+<div class="title">
+  <strong>Chatbot</strong>
+  <button mat-icon-button (click)="resetBot()" aria-label="Refresh"><mat-icon>refresh</mat-icon></button>
+  <span class="title--divider"></span>
+  <button mat-icon-button (click)="close()" aria-label="Close chatbot"><mat-icon>close</mat-icon></button>
+</div>
 
 <cdk-virtual-scroll-viewport itemSize="20" class="messages-list" appAutoscroll>
   <div

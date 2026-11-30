@@ -6,6 +6,7 @@ interface IStyleConfiguration {
   position: string;
   top: string;
   bottom: string;
+  overflow: string;
 }
 
 /**
@@ -47,6 +48,7 @@ export class AppFullScreenDirective {
       position: el.style.position,
       top: el.style.top,
       bottom: el.style.bottom,
+      overflow: el.style.overflow,
     };
     this.originalStyles.set(styles);
 
@@ -68,6 +70,7 @@ export class AppFullScreenDirective {
       el.style.position = styles.position;
       el.style.top = styles.top;
       el.style.bottom = styles.bottom;
+      el.style.overflow = styles.overflow;
       this.originalStyles.set(null);
 
       const child = el.children.item(0);
@@ -91,10 +94,11 @@ export class AppFullScreenDirective {
     el.style.position = 'fixed';
     el.style.top = '0';
     el.style.bottom = '0';
+    el.style.overflow = 'scroll';
 
     const child = el.children.item(0);
     if (child !== null && child instanceof HTMLElement) {
-      child.style.height = '100vh';
+      child.style.height = `${el.clientHeight}px`;
     }
   }
 
