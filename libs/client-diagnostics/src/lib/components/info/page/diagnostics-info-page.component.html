@@ -1,3 +1,5 @@
+<h1 class="container">Diagnostic Information</h1>
+
 <div class="container">
   <a mat-button href="/api" target="_blank">
     <mat-icon>open_in_new</mat-icon>
@@ -8,6 +10,6 @@
 <div class="container">
   <h2>API integration check</h2>
   <mat-list>
-    <mat-list-item>{{ ping }}</mat-list-item>
+    <mat-list-item>{{ ping ? ping : 'No data for the API ping result.' }}</mat-list-item>
   </mat-list>
 </div>
