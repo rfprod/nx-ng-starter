@@ -1,5 +1,7 @@
 import { TestBed } from '@angular/core/testing';
-import { type ActivatedRouteSnapshot, provideRouter, type RouterStateSnapshot, UrlTree } from '@angular/router';
+import { MatDialog } from '@angular/material/dialog';
+import { type ActivatedRouteSnapshot, provideRouter, UrlTree } from '@angular/router';
+import { AppDialogRefMock2 } from '@app/client-testing-unit';
 import { Store, StoreModule } from '@ngrx/store';
 import { firstValueFrom, of } from 'rxjs';
 
@@ -13,7 +15,15 @@ describe('AppFeatureAccessGuard', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [StoreModule.forRoot({})],
-      providers: [provideRouter([])],
+      providers: [
+        provideRouter([]),
+        {
+          provide: MatDialog,
+          useValue: {
+            open: () => new AppDialogRefMock2(),
+          },
+        },
+      ],
     });
     guard = TestBed.inject(AppFeatureAccessGuard);
     store = TestBed.inject(Store);
@@ -25,27 +35,24 @@ describe('AppFeatureAccessGuard', () => {
 
   it('canActivate should select `enable` state from store and return an url tree', async () => {
     const storeSelectSpy = vi.spyOn(store, 'select').mockImplementation(() => of(false));
-    const route = {} as ActivatedRouteSnapshot;
-    const state = { root: { data: { feature: void 0 } } } as unknown as RouterStateSnapshot;
-    const result = await firstValueFrom(guard.canActivate(route, state));
+    const route = { data: { feature: void 0 } } as unknown as ActivatedRouteSnapshot;
+    const result = await firstValueFrom(guard.canActivate(route));
     expect(storeSelectSpy).toHaveBeenCalledWith(featureAccessSelector.enable);
     expect(result instanceof UrlTree).toBeTruthy();
   });
 
   it('canActivate should select `enable` state from store and return a boolean', async () => {
     const storeSelectSpy = vi.spyOn(store, 'select').mockImplementation(() => of(true));
-    const route = {} as ActivatedRouteSnapshot;
-    const state = { root: { data: { feature: void 0 } } } as unknown as RouterStateSnapshot;
-    const result = await firstValueFrom(guard.canActivate(route, state));
+    const route = { data: { feature: void 0 } } as unknown as ActivatedRouteSnapshot;
+    const result = await firstValueFrom(guard.canActivate(route));
     expect(storeSelectSpy).toHaveBeenCalledWith(featureAccessSelector.enable);
     expect(typeof result === 'boolean').toBeTruthy();
   });
 
   it('canActivate should select `enableFeature` state from store and return an url tree', async () => {
     const storeSelectSpy = vi.spyOn(store, 'select').mockImplementation(() => of(false));
-    const route = {} as ActivatedRouteSnapshot;
-    const state = { root: { data: { feature: 'test' } } } as unknown as RouterStateSnapshot;
-    const result = await firstValueFrom(guard.canActivate(route, state));
+    const route = { data: { feature: 'test' } } as unknown as ActivatedRouteSnapshot;
+    const result = await firstValueFrom(guard.canActivate(route));
     expect(storeSelectSpy).not.toHaveBeenCalledWith(featureAccessSelector.enable);
     expect(storeSelectSpy).toHaveBeenCalledTimes(1);
     expect(result instanceof UrlTree).toBeTruthy();
@@ -53,9 +60,8 @@ describe('AppFeatureAccessGuard', () => {
 
   it('canActivate should select `enableFeature` state from store and return a boolean', async () => {
     const storeSelectSpy = vi.spyOn(store, 'select').mockImplementation(() => of(true));
-    const route = {} as ActivatedRouteSnapshot;
-    const state = { root: { data: { feature: 'test' } } } as unknown as RouterStateSnapshot;
-    const result = await firstValueFrom(guard.canActivate(route, state));
+    const route = { data: { feature: 'test' } } as unknown as ActivatedRouteSnapshot;
+    const result = await firstValueFrom(guard.canActivate(route));
     expect(storeSelectSpy).not.toHaveBeenCalledWith(featureAccessSelector.enable);
     expect(storeSelectSpy).toHaveBeenCalledTimes(1);
     expect(typeof result === 'boolean').toBeTruthy();

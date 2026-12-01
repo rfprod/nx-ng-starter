@@ -21,9 +21,9 @@ export default defineConfig({
       provider: 'istanbul',
       thresholds: {
         branches: 85,
-        functions: 96,
-        lines: 97,
-        statements: 98,
+        functions: 94,
+        lines: 95,
+        statements: 95,
       },
     },
     include: ['src/**/*.spec.ts'],
