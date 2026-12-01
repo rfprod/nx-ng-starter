@@ -1,12 +1,15 @@
 import { Injectable, Provider } from '@angular/core';
 import { MatDialogRef } from '@angular/material/dialog';
-import { Subject } from 'rxjs';
+import { Subject, timer } from 'rxjs';
 
 export interface IAppDialogRefMockCloseEvent {
   action: string;
   data: unknown;
 }
 
+/**
+ * Default MatDialogRef mock for behavior testing.
+ */
 @Injectable()
 export class AppDialogRefMock {
   private readonly afterClosedSubject = new Subject<IAppDialogRefMockCloseEvent>();
@@ -27,6 +30,18 @@ export class AppDialogRefMock {
 
   public afterClosed(): Subject<IAppDialogRefMockCloseEvent> {
     return this.afterClosedSubject;
+  }
+}
+
+/**
+ * DialogRef mock that closes itself after 1500 milliseconds.
+ */
+@Injectable()
+export class AppDialogRefMock2 extends AppDialogRefMock {
+  constructor() {
+    super();
+    const delay = 1500;
+    void timer(delay).subscribe(() => this.close());
   }
 }
 

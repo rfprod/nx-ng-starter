@@ -1,8 +1,10 @@
-import { inject, Injectable } from '@angular/core';
-import { ActivatedRouteSnapshot, Router, RouterStateSnapshot, UrlTree } from '@angular/router';
+import { inject, Injectable, NgZone } from '@angular/core';
+import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
+import { ActivatedRouteSnapshot, Router, UrlTree } from '@angular/router';
 import { Store } from '@ngrx/store';
-import { first, map, Observable } from 'rxjs';
+import { concatMap, first, from, map, Observable, of, tap } from 'rxjs';
 
+import { AppFeatureAccessModal } from '../../components/feature-access.modal';
 import { IFeatureAccessState } from '../../feature-access.interface';
 import { featureAccessSelector } from '../../feature-access.selectors';
 
@@ -10,17 +12,44 @@ import { featureAccessSelector } from '../../feature-access.selectors';
   providedIn: 'root',
 })
 export class AppFeatureAccessGuard {
-  private readonly router = inject(Router);
+  readonly #router = inject(Router);
 
-  private readonly store = inject(Store<IFeatureAccessState>);
+  readonly #store = inject(Store<IFeatureAccessState>);
 
-  public canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<boolean | UrlTree> {
-    const value: string | undefined = (state.root.data as { feature?: string }).feature;
+  readonly #zone = inject(NgZone);
+
+  readonly #dialog = inject(MatDialog);
+
+  protected displayModal(config?: MatDialogConfig): Observable<void> {
+    const promise = new Promise<void>(resolve => {
+      this.#zone.run(() => {
+        const ref = this.#dialog.open(AppFeatureAccessModal, config);
+        void ref
+          .afterClosed()
+          .pipe(
+            tap(() => {
+              resolve(void 0);
+            }),
+          )
+          .subscribe();
+      });
+    });
+    return from(promise);
+  }
+
+  public canActivate(route: ActivatedRouteSnapshot): Observable<boolean | UrlTree> {
+    const feature: string | undefined = (route.data as { feature?: string }).feature;
     const featureSelector =
-      typeof value === 'undefined' || value === '' ? featureAccessSelector.enable : featureAccessSelector.enableFeature(value);
-    return this.store.select(featureSelector).pipe(
+      typeof feature === 'undefined' || feature === '' ? featureAccessSelector.enable : featureAccessSelector.enableFeature(feature);
+    return this.#store.select(featureSelector).pipe(
       first(),
-      map(enable => (enable ? enable : this.router.createUrlTree(['']))),
+      concatMap(enable => {
+        return enable
+          ? of(enable)
+          : this.displayModal({
+              data: { feature },
+            }).pipe(map(() => this.#router.createUrlTree([''])));
+      }),
     );
   }
 }

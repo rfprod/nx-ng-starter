@@ -1,0 +1,10 @@
+<h2 mat-dialog-title>Feature Flag: {{data.feature}}</h2>
+
+<mat-dialog-content>
+  <p>It looks like you found a feature that's under development and behind a feature flag.</p>
+  <p>You will be redirected to the home page after pressing OK.</p>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+  <button mat-button (click)="ref.close()">OK</button>
+</mat-dialog-actions>
