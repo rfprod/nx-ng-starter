@@ -1,7 +1,7 @@
 # CI/CD runner image without docker.
 
 # Define image.
-FROM node:26.12.0-slim
+FROM node:26.13.0-slim
 # Set environment variables.
 ENV DEBIAN_FRONTEND=noninteractive
 # Create app directory.
