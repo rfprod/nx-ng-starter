@@ -4,7 +4,7 @@ import { defineConfig } from 'vite';
 export default defineConfig(({ mode }) => ({
   root: import.meta.dirname,
   cacheDir: '/tmp/vite/nx-ng-starter/libs/client-gql',
-  plugins: [angular()],
+  plugins: [angular({ tsconfig: './tsconfig.lib.json' })],
   resolve: {
     tsconfigPaths: true,
   },

@@ -7,6 +7,8 @@ A modern, full-stack monorepo starter built with **Nx**, **Angular**, **Node.js*
 [![Node.js](https://img.shields.io/badge/Node.js-24-339933?logo=node.js&logoColor=white)](https://nodejs.org)
 [![NestJS](https://img.shields.io/badge/NestJS-12-FF0000?logo=nestjs&logoColor=white)](https://nestjs.com)
 [![Firebase](https://img.shields.io/badge/Firebase-Cloud-FFA000?logo=firebase&logoColor=white)](https://firebase.google.com)
+[![Git](https://img.shields.io/badge/git-2.43.0+-F1502F?logo=git&logoColor=orange)](https://git-scm.com/)
+[![Bash](https://img.shields.io/badge/Bash-5.2.21+-121011?logo=gnu-bash&logoColor=white)](https://www.gnu.org/software/bash/)
 
 [![Commitizen friendly](https://img.shields.io/badge/commitizen-friendly-brightgreen.svg)](http://commitizen.github.io/cz-cli/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
