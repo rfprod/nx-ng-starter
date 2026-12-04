@@ -84,6 +84,10 @@ describe('AppBaseEnvConfig', () => {
               isSymbolicLink: () => false,
               isFIFO: () => false,
               isSocket: () => false,
+              atimeInstant: 0,
+              birthtimeInstant: 0,
+              ctimeInstant: 0,
+              mtimeInstant: 0,
             }),
           ),
       );

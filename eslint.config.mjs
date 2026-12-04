@@ -208,6 +208,15 @@ const stylisticRules = {
   '@stylistic/lines-between-class-members': ['error', 'always', { exceptAfterOverload: true }],
   '@stylistic/quotes': ['error', 'single', { avoidEscape: true, allowTemplateLiterals: 'always' }],
   '@stylistic/quote-props': ['error', 'as-needed'],
+  '@stylistic/list-style': [
+    'error',
+    {
+      overrides: {
+        CallExpression: 'off',
+        NewExpression: 'off',
+      },
+    },
+  ],
 };
 
 export const jsonConfig = {

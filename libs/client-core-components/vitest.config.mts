@@ -6,7 +6,7 @@ import { sharedTestConfig } from '../../vitest.shared.mts';
 export default defineConfig({
   root: import.meta.dirname,
   cacheDir: '/tmp/vitest/nx-ng-starter/libs/client-core-components',
-  plugins: [angular()],
+  plugins: [angular({ tsconfig: './tsconfig.spec.json' })],
   resolve: {
     tsconfigPaths: true,
   },
