@@ -1,0 +1,6 @@
+import { Injectable } from '@nestjs/common';
+
+export const <%= upperCaseName %>_SERVICE_TOKEN = Symbol('<%= upperCaseName %>_SERVICE_TOKEN');
+
+@Injectable()
+export class App<%= pascalCaseName %>Service {}

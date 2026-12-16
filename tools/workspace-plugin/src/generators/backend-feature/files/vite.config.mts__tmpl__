@@ -1,0 +1,17 @@
+import { defineConfig } from 'vite';
+
+export default defineConfig(({ mode }) => ({
+  root: import.meta.dirname,
+  cacheDir: '/tmp/vite/nx-ng-starter/libs/<%= kebabCaseName %>',
+  resolve: {
+    tsconfigPaths: true,
+  },
+  build: {
+    outDir: '../../dist/libs/<%= kebabCaseName %>',
+    emptyOutDir: true,
+    reportCompressedSize: true,
+  },
+  define: {
+    ['import.meta.vitest']: mode !== 'production',
+  },
+}));

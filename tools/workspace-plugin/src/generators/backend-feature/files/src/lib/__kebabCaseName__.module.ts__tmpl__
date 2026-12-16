@@ -1,0 +1,19 @@
+import { Module, Provider } from '@nestjs/common';
+
+import { App<%= pascalCaseName %>Controller } from './controllers/<%= kebabCaseName %>/<%= kebabCaseName %>.controller';
+import { App<%= pascalCaseName %>Service, <%= upperCaseName %>_SERVICE_TOKEN } from './services/<%= kebabCaseName %>/<%= kebabCaseName %>.service';
+
+export const <%= camelCaseName %>ModuleProviders: Provider[] = [
+  App<%= pascalCaseName %>Service,
+  {
+    provide: <%= upperCaseName %>_SERVICE_TOKEN,
+    useExisting: App<%= pascalCaseName %>Service,
+  },
+];
+
+@Module({
+  controllers: [App<%= pascalCaseName %>Controller],
+  providers: [...<%= camelCaseName %>ModuleProviders],
+  exports: [<%= upperCaseName %>_SERVICE_TOKEN],
+})
+export class App<%= pascalCaseName %>Module {}

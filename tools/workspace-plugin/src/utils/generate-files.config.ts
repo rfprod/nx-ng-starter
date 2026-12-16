@@ -13,6 +13,10 @@ export const generateFilesConfig = (name: string, prefix: string) => {
     .split('-')
     .map((item, index) => (index === 0 ? item : `${item[0].toUpperCase()}${item.slice(1)}`))
     .join('');
+  const upperCaseName = kebabCaseName
+    .split('-')
+    .map(item => item.toUpperCase())
+    .join('_');
 
   return {
     tmpl: '',
@@ -20,5 +24,6 @@ export const generateFilesConfig = (name: string, prefix: string) => {
     kebabCaseName,
     pascalCaseName,
     camelCaseName,
+    upperCaseName,
   };
 };

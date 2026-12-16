@@ -33,13 +33,24 @@ const globalPrefix = 'api';
  */
 dotenv.config();
 
+const skipOnFirebaseFunctions = async (callback: () => Promise<void>) => {
+  if (typeof process.env['FIREBASE_CONFIG'] === 'undefined' || process.env['FIREBASE_CONFIG'] === '') {
+    await callback();
+  }
+};
+
 /**
  * Bootstraps server.
  */
 async function bootstrap(expressInstance: e.Express): Promise<INestApplication> {
   const adapter = new ExpressAdapter(expressInstance);
   const app: INestApplication<e.Express> = await NestFactory.create(AppApiModule, adapter);
-  app.useWebSocketAdapter(new WsAdapter(app));
+
+  await skipOnFirebaseFunctions(() => {
+    Logger.log('Enabling websockets.');
+    app.useWebSocketAdapter(new WsAdapter(app));
+    return Promise.resolve();
+  });
 
   app.setGlobalPrefix(globalPrefix);
   const corsOptions: CorsOptions = {
@@ -59,12 +70,12 @@ async function bootstrap(expressInstance: e.Express): Promise<INestApplication> 
     customSwaggerUiPath: path.join(__dirname, 'swagger-ui-dist'),
   });
 
-  if (typeof process.env['FIREBASE_CONFIG'] === 'undefined' || process.env['FIREBASE_CONFIG'] === '') {
+  await skipOnFirebaseFunctions(() => {
     const port = typeof process.env['port'] !== 'undefined' ? process.env['port'] : defaultPort;
-    await app.listen(port, () => {
+    return app.listen(port, () => {
       Logger.log(`Listening (production mode: ${environment.production}) http://localhost:${port}/${globalPrefix}/`);
     });
-  }
+  });
 
   return app.init();
 }

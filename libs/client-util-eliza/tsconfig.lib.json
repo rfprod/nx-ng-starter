@@ -18,7 +18,7 @@
     "tsBuildInfoFile": "../../dist/libs/client-util-eliza/tsconfig.lib.tsbuildinfo",
     "useDefineForClassFields": false
   },
-  "exclude": ["./src/test-setup.ts", "**/*.spec.ts", "**/*.mock.ts", "*.mts"],
+  "exclude": ["**/test-setup.ts", "**/*.spec.ts", "**/*.mock.ts", "*.mts"],
   "extends": "./tsconfig.json",
   "include": ["./src/**/*.ts"]
 }

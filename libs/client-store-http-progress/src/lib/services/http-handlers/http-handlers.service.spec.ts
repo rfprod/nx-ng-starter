@@ -6,7 +6,7 @@ import { ApolloLink, CombinedGraphQLErrors, ServerParseError } from '@apollo/cli
 import type { ErrorLink } from '@apollo/client/link/error';
 import { flushHttpRequests, getTestBedConfig, newTestBedMetadata } from '@app/client-testing-unit';
 import { AppTranslateModule } from '@app/client-translate';
-import { HTTP_STATUS, type IWebClientAppEnvironment, WEB_CLIENT_APP_ENV } from '@app/client-util';
+import { HTTP_STATUS, type IWebClientAppEnvironment, type TToastType, WEB_CLIENT_APP_ENV } from '@app/client-util';
 import { Store } from '@ngrx/store';
 import { Apollo } from 'apollo-angular';
 import { HttpLink } from 'apollo-angular/http';
@@ -21,9 +21,24 @@ import { AppToasterService } from '../toaster/toaster.service';
 import { AppHttpHandlersService } from './http-handlers.service';
 
 describe('AppHttpHandlersService', () => {
+  const defaultDuration = 7000;
   const testBedMetadata: TestModuleMetadata = newTestBedMetadata({
     imports: [AppTranslateModule.forRoot(), AppHttpProgressStoreModule.forRoot()],
-    providers: [AppToasterService, Apollo, HttpLink],
+    providers: [
+      {
+        provide: AppToasterService,
+        useValue: {
+          showToaster(message: string, type: TToastType = 'primary', duration: number = defaultDuration): void {
+            return void 0;
+          },
+          hideToaster() {
+            return void 0;
+          },
+        },
+      },
+      Apollo,
+      HttpLink,
+    ],
   });
   const testBedConfig: TestModuleMetadata = getTestBedConfig(testBedMetadata);
 
@@ -150,7 +165,9 @@ describe('AppHttpHandlersService', () => {
         message: 'error',
         name: 'name',
       };
+
       service.gqlErrorLinkHandler(errorRes);
+
       expect(showToasterSpy).toHaveBeenCalledWith('[Unknown error]: error', 'error');
     });
 
@@ -164,24 +181,22 @@ describe('AppHttpHandlersService', () => {
         extensions,
       } as GraphQLError;
       const errorRes = new CombinedGraphQLErrors({ errors: [testErrorNoCode, testError] });
+
       service.gqlErrorLinkHandler(errorRes);
+
       const expectedMessage = `[GraphQL error ${testErrorNoCode.extensions?.['code']}]: ${testErrorNoCode.message}[GraphQL error ${testError.extensions['code']}]: ${testError.message}`;
       expect(showToasterSpy).toHaveBeenCalledWith(expectedMessage, 'error');
     });
 
     it('should process errors as expected: networkError', () => {
-      const originalParseError: ServerParseError = {
-        message: 'err',
-        bodyText: '',
-        statusCode: 400,
-        response: new Response(),
-        name: 'HttpErrorResponse',
-      };
-      const networkError = new ServerParseError(originalParseError, {
-        bodyText: 'error',
-        response: new Response(),
+      const networkError = new ServerParseError(new Error('Response not successful'), {
+        bodyText: 'Unauthorized',
+        response: new Response(null, { status: HTTP_STATUS.UNAUTHORIZED, statusText: 'Response not successful' }),
       });
+      expect(ServerParseError.is(networkError)).toBeTruthy();
+
       service.gqlErrorLinkHandler(networkError);
+
       expect(showToasterSpy).toHaveBeenCalledWith(`[Network error ${networkError.statusCode}]: ${networkError.message}`, 'error');
     });
   });

@@ -1,0 +1,38 @@
+import { Test, type TestingModule } from '@nestjs/testing';
+
+import { App<%= pascalCaseName %>Service, <%= upperCaseName %>_SERVICE_TOKEN } from '../../services/<%= kebabCaseName %>/<%= kebabCaseName %>.service';
+import { App<%= pascalCaseName %>Controller } from './<%= kebabCaseName %>.controller';
+
+describe('App<%= pascalCaseName %>Controller', () => {
+  let testingModule: TestingModule;
+  let controller: App<%= pascalCaseName %>Controller;
+  let service: App<%= pascalCaseName %>Service;
+
+  beforeEach(async () => {
+    await Test.createTestingModule({
+      imports: [],
+      controllers: [App<%= pascalCaseName %>Controller],
+      providers: [
+        {
+          provide: App<%= pascalCaseName %>Service,
+          useFactory: () => new App<%= pascalCaseName %>Service(),
+        },
+        {
+          provide: <%= upperCaseName %>_SERVICE_TOKEN,
+          useExisting: App<%= pascalCaseName %>Service,
+        },
+      ],
+    })
+      .compile()
+      .then(module => {
+        testingModule = module;
+        controller = testingModule.get<App<%= pascalCaseName %>Controller>(App<%= pascalCaseName %>Controller);
+        service = testingModule.get<App<%= pascalCaseName %>Service>(App<%= pascalCaseName %>Service);
+      });
+  });
+
+  it('should create', () => {
+    expect(controller).toBeTruthy();
+    expect(service).toBeTruthy();
+  });
+});

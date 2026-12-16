@@ -44,11 +44,11 @@ export class AppConfigureTscCheckExecutor {
       project.config.projectType === 'application' && project.name.includes('-e2e')
         ? 'e2e'
         : project.config.projectType === 'application' && project.name === 'tools'
-          ? 'tools'
+          ? 'spec'
           : project.config.projectType === 'library'
-            ? 'lib'
+            ? 'spec'
             : project.config.projectType === 'application'
-              ? 'app'
+              ? 'spec'
               : '';
     return suffix;
   }

@@ -1,0 +1,10 @@
+import { Controller, Inject } from '@nestjs/common';
+
+import { App<%= pascalCaseName %>Service, <%= upperCaseName %>_SERVICE_TOKEN } from '../../services/<%= kebabCaseName %>/<%= kebabCaseName %>.service';
+
+@Controller({
+  path: '<%= kebabCaseName %>',
+})
+export class App<%= pascalCaseName %>Controller {
+  constructor(@Inject(<%= upperCaseName %>_SERVICE_TOKEN) private readonly service: App<%= pascalCaseName %>Service) {}
+}
