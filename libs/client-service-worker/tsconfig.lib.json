@@ -17,7 +17,7 @@
     "target": "ES2022",
     "tsBuildInfoFile": "../../dist/libs/client-service-worker/tsconfig.lib.tsbuildinfo"
   },
-  "exclude": ["*.mts", "./src/test-setup.ts", "**/*.spec.ts", "**/*.mock.ts"],
+  "exclude": ["**/test-setup.ts", "**/*.spec.ts", "**/*.mock.ts", "*.mts"],
   "extends": "./tsconfig.json",
   "include": ["./src/**/*.ts"]
 }

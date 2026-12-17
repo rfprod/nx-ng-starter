@@ -17,7 +17,7 @@ export const constraints = [
     sourceTag: 'scope:documentation',
   },
   {
-    onlyDependOnLibsWithTags: ['scope:client-material', 'scope:client-util', 'scope:client-util-ngrx'],
+    onlyDependOnLibsWithTags: ['scope:client-material', 'scope:client-util'],
     sourceTag: 'scope:client-testing-unit',
   },
   {
@@ -49,9 +49,7 @@ export const constraints = [
       'scope:client-store-sidebar',
       'scope:client-store-theme',
       'scope:client-store-user',
-      'scope:client-translate',
       'scope:client-testing-unit',
-      'scope:client-util',
     ],
     sourceTag: 'scope:client-store',
   },
@@ -66,7 +64,6 @@ export const constraints = [
   {
     onlyDependOnLibsWithTags: [
       'scope:client-store-http-progress',
-      'scope:client-translate',
       'scope:client-testing-unit',
       'scope:client-util',
       'scope:client-util-ngrx',
@@ -120,7 +117,7 @@ export const constraints = [
     sourceTag: 'scope:client-componnents',
   },
   {
-    onlyDependOnLibsWithTags: ['scope:client-directives', 'scope:client-testing-unit', 'scope:client-util'],
+    onlyDependOnLibsWithTags: ['scope:client-directives', 'scope:client-testing-unit'],
     sourceTag: 'scope:client-dashboards',
   },
   {
@@ -128,7 +125,6 @@ export const constraints = [
       'scope:client-d3-charts',
       'scope:client-store-diagnostics',
       'scope:client-store-http-api',
-      'scope:client-store-user',
       'scope:client-testing-unit',
     ],
     sourceTag: 'scope:client-diagnostics',
@@ -156,7 +152,6 @@ export const constraints = [
       'scope:client-material',
       'scope:client-store',
       'scope:client-store-chatbot',
-      'scope:client-translate',
       'scope:client-testing-unit',
       'scope:client-util-eliza',
     ],
@@ -200,7 +195,7 @@ export const constraints = [
     sourceTag: 'scope:client-util-sentry',
   },
   {
-    onlyDependOnLibsWithTags: ['scope:client-material', 'scope:client-util'],
+    onlyDependOnLibsWithTags: ['scope:client-util'],
     sourceTag: 'scope:client-translate',
   },
   {
@@ -222,7 +217,6 @@ export const constraints = [
       'scope:client-store-router',
       'scope:client-store-sidebar',
       'scope:client-store-theme',
-      'scope:client-store-user',
       'scope:client-store-diagnostics',
       'scope:client-translate',
       'scope:client-testing-unit',
@@ -245,7 +239,7 @@ export const constraints = [
     sourceTag: 'scope:client-core-components',
   },
   {
-    onlyDependOnLibsWithTags: ['scope:client-testing-e2e', 'scope:client-util'],
+    onlyDependOnLibsWithTags: ['scope:client-testing-e2e'],
     sourceTag: 'scope:client-e2e',
   },
   {

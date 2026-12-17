@@ -1,5 +1,4 @@
-import type { ContextType, ExecutionContext, Type } from '@nestjs/common';
-import type { HttpArgumentsHost, RpcArgumentsHost, WsArgumentsHost } from '@nestjs/common/interfaces';
+import type { ContextType, ExecutionContext, HttpArgumentsHost, RpcArgumentsHost, Type, WsArgumentsHost } from '@nestjs/common';
 import { Test, type TestingModule } from '@nestjs/testing';
 
 import { AppMatcompGuard } from './matcomp.guard';

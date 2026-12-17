@@ -323,25 +323,31 @@ sudo docker network rm nx-ng-apps
 
 ### Library generators
 
-#### `feature` library
+#### backend `feature` library
+
+```bash
+npx nx generate backend-feature backend-<feature-name> --tags=scope:backend-<feature-name>,type:feature
+```
+
+#### frontend `feature` library
 
 ```bash
 npx nx generate client-feature client-<feature-name> --tags=scope:client-<feature-name>,type:feature
 ```
 
-#### `ui` library
+#### frontend `ui` library
 
 ```bash
 npx nx generate client-ui client-<feature-name> --tags=scope:client-<feature-name>,type:ui
 ```
 
-#### `data-access` library
+#### frontend `data-access` library
 
 ```bash
 npx nx generate client-store client-store-<feature-name> --tags=scope:client-store-<feature-name>,type:data-access
 ```
 
-#### `util` library
+#### frontend `util` library
 
 ```bash
 npx nx generate client-util client-util-<feature-name> --tags=scope:client-util-<feature-name>,type:util

@@ -130,7 +130,7 @@ export class AppHttpHandlersService {
         errorMessage += result;
       });
     } else {
-      console.error('Apollo linkHandler [Network error]: ', error);
+      console.error('Apollo linkHandler [Network error]: ', error.name, error.message);
 
       if (error instanceof HttpErrorResponse) {
         errorMessage += (error.error as { detail: string }).detail;

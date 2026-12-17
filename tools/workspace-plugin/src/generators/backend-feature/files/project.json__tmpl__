@@ -1,0 +1,29 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "backend-<%= kebabCaseName %>",
+  "projectType": "library",
+  "sourceRoot": "libs/backend-<%= kebabCaseName %>/src",
+  "tags": ["scope:backend-<%= kebabCaseName %>", "type:feature"],
+  "targets": {
+    "lint": {
+      "options": {
+        "args": ["**/*.ts"]
+      }
+    },
+    "prettier-check": {
+      "executor": "./tools/executors/prettier:check",
+      "options": {
+        "config": ""
+      }
+    },
+    "test": {
+      "options": {}
+    },
+    "tsc-check": {
+      "executor": "./tools/executors/tsc:check",
+      "options": {
+        "tsConfig": "{projectRoot}/tsconfig.lib.json"
+      }
+    }
+  }
+}

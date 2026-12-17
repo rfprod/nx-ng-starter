@@ -1,8 +1,6 @@
 import { exec } from 'child_process';
 import { promisify } from 'util';
 
-import { logger } from './logger';
-
 /**
  * A generator finalizer:
  * - configures custom executors;
@@ -11,12 +9,16 @@ import { logger } from './logger';
  */
 export const finalizeGenerator = async <T>(schema: T) => {
   const tscConfigure = await promisify(exec)(`npx nx run tools:tsc-configure`);
-  logger.printInfo(void 0, tscConfigure.stdout);
-  logger.printError(void 0, tscConfigure.stderr);
+  process.stdout.write(tscConfigure.stdout);
+  if (tscConfigure.stderr.length > 0) {
+    process.stderr.write(tscConfigure.stderr);
+  }
 
   const lint = await promisify(exec)(`npx nx lint ${(schema as Record<string, string>)['name']} --fix`);
-  logger.printInfo(void 0, lint.stdout);
-  logger.printError(void 0, lint.stderr);
+  process.stdout.write(lint.stdout);
+  if (lint.stderr.length > 0) {
+    process.stderr.write(lint.stderr);
+  }
 
   return { success: tscConfigure.stderr === '' && lint.stderr === '' };
 };

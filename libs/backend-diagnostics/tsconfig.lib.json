@@ -7,7 +7,7 @@
     "rootDir": "./src",
     "tsBuildInfoFile": "../../dist/libs/backend-diagnostics/tsconfig.lib.tsbuildinfo"
   },
-  "exclude": ["test-setup.ts", "**/*.mts", "**/*.spec.ts"],
+  "exclude": ["**/test-setup.ts", "**/*.mts", "**/*.spec.ts"],
   "extends": "./tsconfig.json",
   "include": ["./src/**/*.ts"]
 }

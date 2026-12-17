@@ -1,0 +1,17 @@
+{
+  "$id": "backend-feature",
+  "$schema": "http://json-schema.org/schema",
+  "cli": "nx",
+  "properties": {
+    "name": {
+      "$default": {
+        "$source": "argv",
+        "index": 0
+      },
+      "description": "Library name.",
+      "type": "string"
+    }
+  },
+  "required": ["name"],
+  "type": "object"
+}

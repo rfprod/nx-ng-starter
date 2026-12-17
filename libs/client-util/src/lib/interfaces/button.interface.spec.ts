@@ -1,10 +1,12 @@
+import { signal } from '@angular/core';
+
 import { anchorButton, routerButton } from './button.interface';
 
 describe('button.interface', () => {
   it('routerButton should return an object with expected properties', () => {
     const title = 'title';
     const icon = 'icon';
-    const routeActive = () => true;
+    const routeActive = signal(true);
     const routerLink = [{ outlets: { primary: [''], sidebar: [] } }];
     const button = routerButton(title, icon, routeActive, routerLink);
     expect(button.title).toEqual(title);
