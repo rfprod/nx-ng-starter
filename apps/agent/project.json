@@ -1,0 +1,82 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "agent",
+  "projectType": "application",
+  "sourceRoot": "apps/agent/src",
+  "tags": ["scope:agent", "type:application"],
+  "targets": {
+    "build": {
+      "configurations": {
+        "firebase": {
+          "extractLicenses": true,
+          "esbuildConfig": "apps/agent/esbuild.config.prod.js",
+          "inspect": false,
+          "optimization": true
+        },
+        "production": {
+          "extractLicenses": true,
+          "fileReplacements": [
+            {
+              "replace": "apps/agent/src/environments/environment.ts",
+              "with": "apps/agent/src/environments/environment.prod.ts"
+            }
+          ],
+          "inspect": false,
+          "optimization": true
+        }
+      },
+      "executor": "@nx/esbuild:esbuild",
+      "options": {
+        "budgets": [
+          {
+            "maximumError": "15mb",
+            "maximumWarning": "12mb",
+            "type": "initial"
+          }
+        ],
+        "buildLibsFromSource": true,
+        "bundle": true,
+        "esbuildConfig": "apps/agent/esbuild.config.js",
+        "format": ["cjs"],
+        "main": "apps/agent/src/main.ts",
+        "outputPath": "dist/apps/agent",
+        "platform": "node",
+        "tsConfig": "apps/agent/tsconfig.app.json"
+      }
+    },
+    "lint": {
+      "options": {
+        "args": ["**/*.ts"]
+      }
+    },
+    "prettier-check": {
+      "executor": "./tools/executors/prettier:check",
+      "options": {
+        "config": ""
+      }
+    },
+    "serve": {
+      "configurations": {
+        "firebase": {
+          "buildTarget": "agent:build:firebase"
+        },
+        "production": {
+          "buildTarget": "agent:build:production"
+        }
+      },
+      "executor": "@nx/js:node",
+      "options": {
+        "buildTarget": "agent:build"
+      }
+    },
+    "test": {
+      "options": {}
+    },
+    "tsc-check": {
+      "executor": "./tools/executors/tsc:check",
+      "options": {
+        "tsConfig": "{projectRoot}/tsconfig.app.json"
+      }
+    }
+  }
+}

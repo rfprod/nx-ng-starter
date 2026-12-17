@@ -9,6 +9,8 @@ import type { ISchematicContext } from './schema.interface';
 
 /**
  * Adds/replaces files generated for a library by default.
+ * @param schema Schematic context.
+ * @param tree Virtual file-system tree.
  */
 const addFiles = (schema: ISchematicContext, tree: Tree) => {
   const config: ProjectConfiguration = readProjectConfiguration(tree, schema.name);
@@ -21,6 +23,11 @@ const addFiles = (schema: ISchematicContext, tree: Tree) => {
   });
 };
 
+/**
+ * Generator's entry point.
+ * @param tree Virtual file-system tree.
+ * @param schema Schematic context.
+ */
 export default async function (tree: Tree, schema: ISchematicContext) {
   const name = schema.name;
   const tags = schema.tags;

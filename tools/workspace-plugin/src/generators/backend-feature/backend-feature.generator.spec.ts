@@ -1,10 +1,17 @@
-import type { Tree } from '@nx/devkit';
+import devkit from '@nx/devkit';
 import { createTreeWithEmptyWorkspace } from '@nx/devkit/testing';
+import { promisify } from 'util';
+import type { Mock } from 'vitest';
 
 import { defaultLibraryFilePaths, expectFileToExist } from '../../testing/file-assertion.util';
 import { finalizeGenerator } from '../../utils/finalizer.util';
 import * as generator from './backend-feature.generator';
 import type { ISchematicContext } from './schema.interface';
+
+vi.mock('util', () => ({
+  promisify: vi.fn().mockImplementation((cmd: unknown) => (command: string) => new Promise(resolve => resolve({ stderr: '', stdout: '' }))),
+  inherits: vi.fn(),
+}));
 
 vi.mock('../../utils/finalizer.util', () => ({
   finalizeGenerator: vi.fn().mockImplementation(() => new Promise(resolve => resolve({ success: true }))),
@@ -15,7 +22,7 @@ vi.mock('../../utils/project-configuration.util', () => ({
 }));
 
 describe('backend-feature', () => {
-  let tree: Tree;
+  let tree: devkit.Tree;
 
   const context: ISchematicContext = {
     name: 'backend-test',
@@ -43,6 +50,9 @@ describe('backend-feature', () => {
   it(
     'should generate expected files and directories',
     async () => {
+      const updateJsonSpy: Mock = vi.spyOn(devkit, 'updateJson');
+      updateJsonSpy.mockImplementation(() => void 0);
+
       const result = await generator.default(tree, context);
 
       const defaultFilesPaths = defaultLibraryFilePaths(context.name);
@@ -68,7 +78,10 @@ describe('backend-feature', () => {
 
       await result();
 
+      expect(updateJsonSpy).toHaveBeenCalledTimes(1);
+
       expect(finalizeGenerator).toHaveBeenCalled();
+      expect(promisify).toHaveBeenCalled();
     },
     testTimeout,
   );

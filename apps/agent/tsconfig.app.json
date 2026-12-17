@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "emitDecoratorMetadata": true,
+    "module": "ES2022",
+    "moduleResolution": "bundler",
+    "outDir": "../../dist/apps/agent",
+    "rootDir": "./src",
+    "tsBuildInfoFile": "../../dist/apps/agent/tsconfig.app.tsbuildinfo",
+    "types": ["node"]
+  },
+  "exclude": ["**/test-setup.ts", "**/*.spec.ts", "**/*.test.ts", "*.mts"],
+  "extends": "./tsconfig.json",
+  "include": ["./src/**/*.ts"],
+  "references": [
+    {
+      "path": "../../libs/backend-agent-harness/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/backend-auth/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/backend-diagnostics/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/backend-interfaces/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/backend-logger/tsconfig.lib.json"
+    }
+  ]
+}

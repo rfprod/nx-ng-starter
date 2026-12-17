@@ -14,7 +14,7 @@ describe('finalizer', () => {
 
   it('should remove .eslintrc.json if it exists', async () => {
     await finalizeGenerator({ name: 'test' });
-    const expectedCalls = 2;
+    const expectedCalls = 3;
     expect(promisify).toHaveBeenCalledTimes(expectedCalls);
   });
 });

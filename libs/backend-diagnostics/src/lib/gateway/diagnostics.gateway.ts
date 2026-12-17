@@ -9,10 +9,10 @@ import {
 import { Subscription, tap, timer } from 'rxjs';
 import { type Server, WebSocket } from 'ws';
 
-import { dianosticEventsGatewayPort, IUserCountEvent, TDiagData } from '../interfaces/diagnostics.interface';
+import { DIAGNOSTIC_EVENTS_PORT, IUserCountEvent, TDiagData } from '../interfaces/diagnostics.interface';
 import { AppDiagnosticsService } from '../services/diagnostics.service';
 
-@WebSocketGateway(dianosticEventsGatewayPort, {
+@WebSocketGateway(DIAGNOSTIC_EVENTS_PORT, {
   path: '/api/events',
   transports: ['websocket'],
 })
