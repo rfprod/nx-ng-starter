@@ -21,7 +21,6 @@ This folder contains utility shell scripts.
 - `generate-unit-test-coverage-index.sh` - generates an index page that lists all generated unit test coverage report index pages
 - `git-extension.sh` - git-extension script (detects changed files so that linting/testing can be preformed for changed files only)
 - `install.sh` - dependencies installation script
-- `semver-tag.sh` - commit tagging script for versioning (eventually should be used by CI only; commits should be tagged when code is merged into the main development branch - this will require scripm improvement)
 - `set-documentation-env.sh` - documentation app prebuild script, collects references to \*.md files across the repo
 - `test.sh` - copy unit test coverage reports to dist
 - `yarn-extension.sh` - checks package integrity and cleans up workspace if there is no integrity

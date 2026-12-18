@@ -27,7 +27,7 @@ Whether you're building a web application, a mobile app with **Capacitor**, a de
 - **GraphQL Support** — Schema-driven API development with type safety
 - **Multi-Platform** — Web, Android (Capacitor), and Desktop (Electron) from shared code
 - **Docker Ready** — Containerized deployment for Node.js backend and services
-- **Enterprise Tooling** — ESLint, Prettier, Jest, Cypress, and Storybook preconfigured
+- **Enterprise Tooling** — ESLint, Prettier, Vitest, and Cypress preconfigured
 - **CI/CD Workflows** — GitHub Actions for automated testing and deployment
 - **Real-Time Capabilities** — Firebase Realtime Database and Firestore for live data sync
 
@@ -39,25 +39,25 @@ If you're interested in how this application is deployed and orchestrated in a K
 
 ## Technology Stack
 
-| Layer                 | Technology                                                                                   | Purpose                                                           |
-| --------------------- | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| **Frontend**          | [Angular](https://angular.io)                                                                | The framework for building scalable web applications.             |
-| **Frontend**          | [Angular Material](https://material.angular.io/)                                             | Material design components for Angular.                           |
-| **Frontend**          | [NgRx](https://ngrx.io/)                                                                     | User Interface state management.                                  |
-| **Mobile**            | [Capacitor](https://capacitorjs.com/)                                                        | Cross-platform Android applications.                              |
-| **Desktop**           | [Electron](https://www.electronjs.org/)                                                      | Cross-platform desktop applications.                              |
-| **Backend**           | [NestJS](https://nestjs.com/)                                                                | Node.js framework for building scalable server-side applications. |
-| **Backend**           | [Express GraphQL Server](https://graphql.org/graphql-js/running-an-express-graphql-server/)  | Type-safe API layer.                                              |
-| **Documentation**     | [Compodoc](https://compodoc.github.io/compodoc/)                                             | Documentation tool form Angular frontends and NestJS backends.    |
-| **Quality Assurance** | [Vitest](https://vitest.dev/)                                                                | Next generation unit testing framework.                           |
-| **Quality Assurance** | [Cypress](https://www.cypress.io/)                                                           | Versatile browser testing framework.                              |
-| **Database**          | [Firestore / Realtime Database](https://firebase.google.com/docs/database/rtdb-vs-firestore) | Cloud-hosted database.                                            |
-| **Authentication**    | [Firebase Auth](https://firebase.google.com/docs/auth/)                                      | User identity and access control.                                 |
-| **Deployment**        | [Firebase Hosting & Cloud Functions](https://firebase.google.com/docs/hosting/functions)     | Serverless deployment infrastructure.                             |
-| **Containerization**  | [Docker](https://www.docker.com/)                                                            | Containerized services.                                           |
-| **Build Tool**        | [Nx](https://nx.dev)                                                                         | Monorepo build orchestration.                                     |
-| **Package Manager**   | [Yarn](https://www.npmjs.com/package/yarn)                                                   | Deterministic dependency management.                              |
-| **CI/CD**             | [GitHub Actions](https://github.com/features/actions)                                        | Software workflow automation.                                     |
+| Layer                 | Technology                                                                                        | Purpose                                                           |
+| --------------------- | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| **Frontend**          | [Angular](https://angular.io)                                                                     | The framework for building scalable web applications.             |
+| **Frontend**          | [Angular Material](https://material.angular.io/)                                                  | Material design components for Angular.                           |
+| **Frontend**          | [NgRx](https://ngrx.io/)                                                                          | User Interface state management.                                  |
+| **Mobile**            | [Capacitor](https://capacitorjs.com/)                                                             | Cross-platform Android applications.                              |
+| **Desktop**           | [Electron](https://www.electronjs.org/)                                                           | Cross-platform desktop applications.                              |
+| **Backend**           | [NestJS](https://nestjs.com/)                                                                     | Node.js framework for building scalable server-side applications. |
+| **Backend**           | [Apollo GraphQL Server](https://www.apollographql.com/docs/apollo-server/api/express-middleware/) | Type-safe API layer.                                              |
+| **Documentation**     | [Compodoc](https://compodoc.github.io/compodoc/)                                                  | Documentation tool form Angular frontends and NestJS backends.    |
+| **Quality Assurance** | [Vitest](https://vitest.dev/)                                                                     | Next generation unit testing framework.                           |
+| **Quality Assurance** | [Cypress](https://www.cypress.io/)                                                                | Versatile browser testing framework.                              |
+| **Database**          | [Firestore / Realtime Database](https://firebase.google.com/docs/database/rtdb-vs-firestore)      | Cloud-hosted database.                                            |
+| **Authentication**    | [Firebase Auth](https://firebase.google.com/docs/auth/)                                           | User identity and access control.                                 |
+| **Deployment**        | [Firebase Hosting & Cloud Functions](https://firebase.google.com/docs/hosting/functions)          | Serverless deployment infrastructure.                             |
+| **Containerization**  | [Docker](https://www.docker.com/)                                                                 | Containerized services.                                           |
+| **Build Tool**        | [Nx](https://nx.dev)                                                                              | Monorepo build orchestration.                                     |
+| **Package Manager**   | [Yarn](https://www.npmjs.com/package/yarn)                                                        | Deterministic dependency management.                              |
+| **CI/CD**             | [GitHub Actions](https://github.com/features/actions)                                             | Software workflow automation.                                     |
 
 ## Requirements
 
@@ -86,7 +86,6 @@ If you're interested in how this application is deployed and orchestrated in a K
   - the automation scripts support the OS with relatively high probability, but it has not been tested;
 - [Windows](https://en.wikipedia.org/wiki/Microsoft_Windows) - `should work, but no guarantees`
   - one will have to figure out oneself how to set up the dev environment;
-  - one will have to figure out oneself how to install `protolint`, [see available installation options](https://github.com/yoheimuta/protolint#installation);
   - given that the dev environment is set up, the following commands should be used to install `shellcheck` via PowerShell;
     ```powershell
     iwr -useb get.scoop.sh | iex
@@ -116,22 +115,19 @@ yarn setup
 
 ### 3. Configure Firebase (Required for Deployment)
 
-Create a `firebase.json` file in the root directory with your Firebase project credentials:
+Create a `.firebaserc` file in the root directory of your application containing your project configuration.
 
-```json
-{
-  "projects": {
-    "default": "your-firebase-project-id"
-  }
-}
-```
+Examples:
 
-Alternatively, set environment variables:
+- Firebase functions deployment [apps/api/.firebaserc](apps/api/.firebaserc);
+- Firebase hosting configuration [apps/client/.firebaserc](apps/client/.firebaserc).
 
-```bash
-export FIREBASE_PROJECT_ID=your-project-id
-export FIREBASE_API_KEY=your-api-key
-```
+Create a `firebase.json` file in the root directory of your application containing relevant configuration.
+
+Examples:
+
+- Firebase functions deployment [apps/api/firebase.json](apps/api/firebase.json);
+- Firebase hosting configuration [apps/client/firebase.json](apps/client/firebase.json).
 
 ### 4. Start Development
 
@@ -236,32 +232,29 @@ The script automatically:
 
 While it is possible to operate containers manually, it is recommended to use existing scripts.
 
-#### 1. Start the API Backend
+#### Start the API Backend
 
 ```bash
 sudo bash tools/shell/docker/run.sh api-production
 ```
 
-The API runs on internal port **8080** and is accessible within the network as `api-production:8080`.
-
-#### 2. Start the Web Client
+#### Start the Web Client
 
 ```bash
 sudo bash tools/shell/docker/run.sh client-production
 ```
 
-The client runs on internal port **8080** and is accessible within the network as `client-production:8080`.
-
-#### 3. Start the Envoy Proxy
+#### Start the Envoy Proxy
 
 ```bash
 sudo bash tools/shell/docker/run.sh envoy
 ```
 
-The Envoy proxy listens on:
+#### Print `help` for all capabilities
 
-- **Port 8090**: Main entry point for HTTP traffic
-- **Port 9901**: Admin UI
+```bash
+sudo bash tools/shell/docker/run.sh ?
+```
 
 ### Routing Configuration
 
