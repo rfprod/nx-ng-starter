@@ -20,5 +20,11 @@ export const finalizeGenerator = async <T>(schema: T) => {
     process.stderr.write(lint.stderr);
   }
 
-  return { success: tscConfigure.stderr === '' && lint.stderr === '' };
+  const prettier = await promisify(exec)(`npx prettier -w tsconfig.base.json`);
+  process.stdout.write(prettier.stdout);
+  if (prettier.stderr.length > 0) {
+    process.stderr.write(prettier.stderr);
+  }
+
+  return { success: tscConfigure.stderr === '' && lint.stderr === '' && prettier.stderr === '' };
 };

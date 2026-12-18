@@ -208,6 +208,7 @@ const stylisticRules = {
   '@stylistic/lines-between-class-members': ['error', 'always', { exceptAfterOverload: true }],
   '@stylistic/quotes': ['error', 'single', { avoidEscape: true, allowTemplateLiterals: 'always' }],
   '@stylistic/quote-props': ['error', 'as-needed'],
+  '@stylistic/generator-star-spacing': ['error', { before: true, after: false }],
   '@stylistic/list-style': [
     'error',
     {

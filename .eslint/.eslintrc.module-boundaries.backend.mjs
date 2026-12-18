@@ -17,6 +17,20 @@ export const constraints = [
     sourceTag: 'scope:api',
   },
   {
+    onlyDependOnLibsWithTags: [
+      'scope:backend-agent-harness',
+      'scope:backend-auth',
+      'scope:backend-diagnostics',
+      'scope:backend-interfaces',
+      'scope:backend-logger',
+    ],
+    sourceTag: 'scope:agent',
+  },
+  {
+    onlyDependOnLibsWithTags: [],
+    sourceTag: 'scope:backend-agent-harness',
+  },
+  {
     onlyDependOnLibsWithTags: ['scope:backend-interfaces'],
     sourceTag: 'scope:backend-auth',
   },
