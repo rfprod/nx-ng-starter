@@ -5,7 +5,7 @@ import { sharedTestConfig } from '../../vitest.shared.mts';
 
 export default defineConfig({
   root: import.meta.dirname,
-  cacheDir: '/tmp/vitest/nx-ng-starter/libs/<%= kebabCaseName %>',
+  cacheDir: '/tmp/vitest/nx-ng-starter/libs/client-<%= kebabCaseName %>',
   plugins: [angular()],
   resolve: {
     tsconfigPaths: true,
@@ -17,7 +17,7 @@ export default defineConfig({
       enabled: true,
       clean: true,
       reporter: ['text', 'json', 'html', 'json-summary'],
-      reportsDirectory: '../../dist/coverage/libs/<%= kebabCaseName %>',
+      reportsDirectory: '../../dist/coverage/libs/client-<%= kebabCaseName %>',
       provider: 'istanbul',
       thresholds: {
         branches: 100,

@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    "declaration": true,
+    "declarationMap": true,
+    "outDir": "../../dist/libs/backend-core",
+    "rootDir": "./src",
+    "tsBuildInfoFile": "../../dist/libs/backend-core/tsconfig.lib.tsbuildinfo"
+  },
+  "exclude": ["**/test-setup.ts", "**/*.spec.ts", "*.mts"],
+  "extends": "./tsconfig.json",
+  "include": ["./src/**/*.ts"],
+  "references": []
+}

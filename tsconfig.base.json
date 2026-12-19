@@ -15,9 +15,8 @@
   },
   "compileOnSave": false,
   "compilerOptions": {
-    "allowSyntheticDefaultImports": true,
     "allowImportingTsExtensions": true,
-    "rewriteRelativeImportExtensions": true,
+    "allowSyntheticDefaultImports": true,
     "baseUrl": ".",
     "declaration": false,
     "emitDecoratorMetadata": true,
@@ -41,6 +40,7 @@
     "paths": {
       "@app/backend-agent-harness": ["libs/backend-agent-harness/src/index.ts"],
       "@app/backend-auth": ["libs/backend-auth/src/index.ts"],
+      "@app/backend-core": ["libs/backend-core/src/index.ts"],
       "@app/backend-diagnostics": ["libs/backend-diagnostics/src/index.ts"],
       "@app/backend-gql": ["libs/backend-gql/src/index.ts"],
       "@app/backend-interfaces": ["libs/backend-interfaces/src/index.ts"],
@@ -84,6 +84,7 @@
       "@rfprodz/d3-charts": ["libs/client-d3-charts/src/index.ts"]
     },
     "removeComments": true,
+    "rewriteRelativeImportExtensions": true,
     "skipDefaultLibCheck": true,
     "skipLibCheck": true,
     "sourceMap": false,

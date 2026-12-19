@@ -1,9 +1,24 @@
+interface IGeneratedFilesConfig {
+  /** Template file suffix. Empty string defaults to `__tmpl__` */
+  tmpl: string;
+  /** Original name containing a prefix. */
+  name: string;
+  /** Kebab-case name without a prefix. */
+  kebabCaseName: string;
+  /** Pascal-case name without a prefix. */
+  pascalCaseName: string;
+  /** Camel-case name without a prefix. */
+  camelCaseName: string;
+  /** Upper-case name without a prefix. */
+  upperCaseName: string;
+}
+
 /**
  * Creates generate files configuration object.
  * @param name library name
  * @param prefix library name prefix that should be removed from names
  */
-export const generateFilesConfig = (name: string, prefix: string) => {
+export const generateFilesConfig = (name: string, prefix: string): IGeneratedFilesConfig => {
   const kebabCaseName = name.replace(prefix, '');
   const pascalCaseName = kebabCaseName
     .split('-')

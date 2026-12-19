@@ -4,7 +4,7 @@ import { sharedTestConfig } from '../../vitest.shared.mts';
 
 export default defineConfig({
   root: import.meta.dirname,
-  cacheDir: '/tmp/vitest/nx-ng-starter/libs/agent-harness',
+  cacheDir: '/tmp/vitest/nx-ng-starter/libs/backend-agent-harness',
   resolve: {
     tsconfigPaths: true,
   },
@@ -15,7 +15,7 @@ export default defineConfig({
       enabled: true,
       clean: true,
       reporter: ['text', 'json', 'html', 'json-summary'],
-      reportsDirectory: '../../dist/coverage/libs/agent-harness',
+      reportsDirectory: '../../dist/coverage/libs/backend-agent-harness',
       provider: 'istanbul',
       thresholds: {
         branches: 0,

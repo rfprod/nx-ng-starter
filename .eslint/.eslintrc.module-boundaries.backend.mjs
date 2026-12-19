@@ -9,6 +9,7 @@ export const constraints = [
   {
     onlyDependOnLibsWithTags: [
       'scope:backend-auth',
+      'scope:backend-core',
       'scope:backend-diagnostics',
       'scope:backend-gql',
       'scope:backend-interfaces',
@@ -19,7 +20,7 @@ export const constraints = [
   {
     onlyDependOnLibsWithTags: [
       'scope:backend-agent-harness',
-      'scope:backend-auth',
+      'scope:backend-core',
       'scope:backend-diagnostics',
       'scope:backend-interfaces',
       'scope:backend-logger',
@@ -33,6 +34,10 @@ export const constraints = [
   {
     onlyDependOnLibsWithTags: ['scope:backend-interfaces'],
     sourceTag: 'scope:backend-auth',
+  },
+  {
+    onlyDependOnLibsWithTags: [],
+    sourceTag: 'scope:backend-core',
   },
   {
     onlyDependOnLibsWithTags: [],
