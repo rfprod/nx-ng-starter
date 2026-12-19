@@ -3,13 +3,13 @@ import { defineConfig } from 'vite';
 
 export default defineConfig(({ mode }) => ({
   root: import.meta.dirname,
-  cacheDir: '/tmp/vite/nx-ng-starter/libs/<%= kebabCaseName %>',
+  cacheDir: '/tmp/vite/nx-ng-starter/libs/client-<%= kebabCaseName %>',
   plugins: [angular()],
   resolve: {
     tsconfigPaths: true,
   },
   build: {
-    outDir: '../../dist/libs/<%= kebabCaseName %>',
+    outDir: '../../dist/libs/client-<%= kebabCaseName %>',
     emptyOutDir: true,
     reportCompressedSize: true,
   },

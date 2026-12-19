@@ -3,9 +3,9 @@
     "composite": true,
     "declaration": true,
     "declarationMap": true,
-    "outDir": "../../dist/libs/<%= kebabCaseName %>",
+    "outDir": "../../dist/libs/backend-<%= kebabCaseName %>",
     "rootDir": "./src",
-    "tsBuildInfoFile": "../../dist/libs/<%= kebabCaseName %>/tsconfig.lib.tsbuildinfo"
+    "tsBuildInfoFile": "../../dist/libs/backend-<%= kebabCaseName %>/tsconfig.lib.tsbuildinfo"
   },
   "exclude": ["**/test-setup.ts", "**/*.spec.ts", "*.mts"],
   "extends": "./tsconfig.json",

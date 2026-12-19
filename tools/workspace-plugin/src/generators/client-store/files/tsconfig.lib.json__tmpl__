@@ -12,10 +12,10 @@
     "declaration": true,
     "declarationMap": true,
     "moduleResolution": "bundler",
-    "outDir": "../../dist/libs/<%= kebabCaseName %>",
+    "outDir": "../../dist/libs/client-<%= kebabCaseName %>",
     "rootDir": "./src",
     "target": "ES2022",
-    "tsBuildInfoFile": "../../dist/libs/<%= kebabCaseName %>/tsconfig.lib.tsbuildinfo"
+    "tsBuildInfoFile": "../../dist/libs/client-<%= kebabCaseName %>/tsconfig.lib.tsbuildinfo"
   },
   "exclude": ["**/test-setup.ts", "**/*.spec.ts", "**/*.mock.ts", "*.mts"],
   "extends": "./tsconfig.json",

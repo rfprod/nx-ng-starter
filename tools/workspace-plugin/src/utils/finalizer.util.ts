@@ -20,6 +20,12 @@ export const finalizeGenerator = async <T>(schema: T) => {
     process.stderr.write(lint.stderr);
   }
 
+  const sortJson = await promisify(exec)(`npx sort-json tsconfig.base.json`);
+  process.stdout.write(sortJson.stdout);
+  if (sortJson.stderr.length > 0) {
+    process.stderr.write(sortJson.stderr);
+  }
+
   const prettier = await promisify(exec)(`npx prettier -w tsconfig.base.json`);
   process.stdout.write(prettier.stdout);
   if (prettier.stderr.length > 0) {
