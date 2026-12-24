@@ -1,4 +1,5 @@
 import { Body, Controller, HttpCode, HttpStatus, Inject, Post, Sse } from '@nestjs/common';
+import { ApiBody } from '@nestjs/swagger';
 import { catchError, concat, from, map, Observable, of } from 'rxjs';
 
 import { AppRunAgentDto } from '../../interfaces/agent.dto';
@@ -35,6 +36,16 @@ export class AppAgentHarnessController {
    */
   @Post('invoke')
   @HttpCode(HttpStatus.OK)
+  @ApiBody({
+    type: AppRunAgentDto,
+    examples: {
+      first: {
+        value: {
+          prompt: 'Howdy partner!',
+        },
+      },
+    },
+  })
   public async invoke(@Body() body: AppRunAgentDto): Promise<{ response: string }> {
     const response = await this.service.invoke(body.prompt);
     return { response };
@@ -60,6 +71,16 @@ export class AppAgentHarnessController {
    */
   @Post('stream')
   @Sse()
+  @ApiBody({
+    type: AppRunAgentDto,
+    examples: {
+      first: {
+        value: {
+          prompt: 'Howdy partner!',
+        },
+      },
+    },
+  })
   public stream(@Body() body: AppRunAgentDto): Observable<MessageEvent> {
     const deltas$ = from(this.service.streamText(body.prompt)).pipe(map(delta => ({ data: { delta } }) as MessageEvent));
 

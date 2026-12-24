@@ -14,6 +14,7 @@ CONTAINER_REGISTRY=rfprod/nx-ng-starter
 ##
 declare -A APPLICATIONS=(
   ["api"]="api"
+  ["agent"]="agent"
   ["base"]="base"
   ["client"]="client"
   ["documentation"]="documentation"

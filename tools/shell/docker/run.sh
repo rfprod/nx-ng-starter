@@ -21,6 +21,8 @@ NETWORK_NAME="nx-ng-apps"
 declare -A IMAGES=(
   ["api-development"]="$CONTAINER_REGISTRY"":api-development-latest"
   ["api-production"]="$CONTAINER_REGISTRY"":api-production-latest"
+  ["agent-development"]="$CONTAINER_REGISTRY"":agent-development-latest"
+  ["agent-production"]="$CONTAINER_REGISTRY"":agent-production-latest"
   ["base"]="$CONTAINER_REGISTRY"":base-latest"
   ["client-development"]="$CONTAINER_REGISTRY"":client-development-latest"
   ["client-production"]="$CONTAINER_REGISTRY"":client-production-latest"
@@ -35,6 +37,9 @@ declare -A IMAGES=(
 declare -A PORT_MAPPING=(
   ["default"]="8080:8080"
   ["api"]="8080:8080"
+  ["api-websocket"]="8081:8081"
+  ["agent"]="8079:8079"
+  ["agent-websocket"]="8082:8082"
   ["client"]="8081:8080"
   ["envoy"]="8090:8090"
   ["envoy-admin"]="9901:9901"
@@ -125,6 +130,26 @@ run_container() {
       docker run --network nx-ng-apps --rm --name "$APP_NAME" -it -p 127.0.0.1:"$PORTS_MAP" -p 127.0.0.1:"${PORT_MAPPING["envoy-admin"]}" /bin/sh
     else
       docker run --network nx-ng-apps --rm --name "$APP_NAME" -it -p 127.0.0.1:"$PORTS_MAP" -p 127.0.0.1:"${PORT_MAPPING["envoy-admin"]}" "$IMAGE_NAME"
+    fi
+  elif [[ "$APP_NAME" == "api" ]] || [[ "$APP_NAME" == "agent" ]]; then
+    local WEBSOCKET_PORT_MAPPING_KEY
+    WEBSOCKET_PORT_MAPPING_KEY="$APP_NAME"-websocket
+
+    local WEBSOCKET_PORTS_MAP
+    WEBSOCKET_PORTS_MAP=${PORT_MAPPING[$WEBSOCKET_PORT_MAPPING_KEY]:-"NA"}
+
+    if [ "$WEBSOCKET_PORTS_MAP" == "NA" ]; then
+      if [ "$2" = "debug" ]; then
+        docker run --network nx-ng-apps --rm --name "$APP_NAME" -it -p 127.0.0.1:"$PORTS_MAP" /bin/sh
+      else
+        docker run --network nx-ng-apps --rm --name "$APP_NAME" -it -p 127.0.0.1:"$PORTS_MAP" "$IMAGE_NAME"
+      fi
+    else
+      if [ "$2" = "debug" ]; then
+        docker run --network nx-ng-apps --rm --name "$APP_NAME" -it -p 127.0.0.1:"$PORTS_MAP" -p 127.0.0.1:"${WEBSOCKET_PORTS_MAP}" /bin/sh
+      else
+        docker run --network nx-ng-apps --rm --name "$APP_NAME" -it -p 127.0.0.1:"$PORTS_MAP" -p 127.0.0.1:"${WEBSOCKET_PORTS_MAP}" "$IMAGE_NAME"
+      fi
     fi
   else
     if [ "$2" = "debug" ]; then
