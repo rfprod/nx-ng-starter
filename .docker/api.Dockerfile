@@ -16,7 +16,7 @@ RUN npm i --legacy-peer-deps \
 # Set user.
 USER appuser
 # Configure exposed port.
-EXPOSE 8080 8082
+EXPOSE 8080 8081
 # Set up a health check.
 HEALTHCHECK --interval=5m --timeout=3s CMD curl --fail http://localhost:8080 || exit 1
 # Define startup command.

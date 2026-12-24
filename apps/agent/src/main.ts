@@ -9,7 +9,6 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import * as compression from 'compression';
 import dotenv from 'dotenv';
 import e from 'express';
-import * as functions from 'firebase-functions';
 import path from 'path';
 
 import { AppAgentModule } from './app/agent.module';
@@ -23,7 +22,6 @@ const server: e.Express = e();
  * Defult port value.
  */
 const defaultPort = 8079;
-process.env['DIAGNOSTIC_EVENTS_PORT'] = '8082';
 /**
  * Global prefix for the API endpoints.
  */
@@ -68,8 +66,3 @@ async function bootstrap(expressInstance: e.Express): Promise<INestApplication> 
 }
 
 void bootstrap(server);
-
-/**
- * Expose api.
- */
-export const api = functions.https.onRequest(server);
