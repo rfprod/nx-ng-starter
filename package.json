@@ -83,6 +83,7 @@
     "start:documentation": "npx nx run documentation:configure-env; npx nx serve documentation || true && echo 'Server exited, resetting environment...' && npx nx run documentation:configure-env --reset",
     "start:electron": "electron-builder install-app-deps; yarn build:client && electron .electron/",
     "start:elements": "npx nx run elements:configure-env; npx nx serve elements || true && echo 'Server exited, resetting environment...' && npx nx run elements:configure-env --reset",
+    "start:envoy": "docker run --network host --rm --name envoy -it -p 127.0.0.1:8090:8090 -p 127.0.0.1:9901:9901 rfprod/nx-ng-starter:envoy-local-latest",
     "test": "npx nx run-many --target test --all --run-in-band",
     "workspace:cleanup": "rm -rf .angular/*; rm -rf ./dist/* rm -rf ./tmp/; rm -rf /tmp/nx/nx-ng-starter; rm -rf /tmp/vite/nx-ng-starter; rm -rf /tmp/vitest/nx-ng-starter",
     "workspace:integrity-check": "bash tools/shell/yarn-extension.sh integrity-check"

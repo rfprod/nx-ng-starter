@@ -30,6 +30,7 @@ declare -A IMAGES=(
   ["elements-development"]="$CONTAINER_REGISTRY"":elements-development-latest"
   ["elements-production"]="$CONTAINER_REGISTRY"":elements-production-latest"
   ["envoy"]="$CONTAINER_REGISTRY"":envoy-latest"
+  ["envoy-local"]="$CONTAINER_REGISTRY"":envoy-local-latest"
   ["runner-ci"]="$CONTAINER_REGISTRY"":runner-ci-latest"
   ["runner-ci-slim"]="$CONTAINER_REGISTRY"":runner-ci-slim-latest"
 )
@@ -98,7 +99,7 @@ run_container() {
     client*|elements*|documentation)
       PORT_MAPPING_KEY="client"
       ;;
-    envoy*)
+    envoy-local*|envoy*)
       PORT_MAPPING_KEY="envoy"
       ;;
     *)
@@ -125,7 +126,7 @@ run_container() {
 
   check_network
 
-  if [ "$APP_NAME" == "envoy" ]; then
+  if [[ "$APP_NAME" == "envoy" ]] || [[ "$APP_NAME" == "envoy-local" ]]; then
     if [ "$2" = "debug" ]; then
       docker run --network nx-ng-apps --rm --name "$APP_NAME" -it -p 127.0.0.1:"$PORTS_MAP" -p 127.0.0.1:"${PORT_MAPPING["envoy-admin"]}" /bin/sh
     else
