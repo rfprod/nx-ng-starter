@@ -212,6 +212,7 @@ This section explains how to run the Envoy Unified Reverse Proxy locally with th
 Built images:
 
 - `rfprod/nx-ng-starter:api-production-latest`
+- `rfprod/nx-ng-starter:agent-production-latest`
 - `rfprod/nx-ng-starter:client-production-latest`
 - `rfprod/nx-ng-starter:envoy-latest`
 
@@ -238,6 +239,12 @@ While it is possible to operate containers manually, it is recommended to use ex
 sudo bash tools/shell/docker/run.sh api-production
 ```
 
+#### Start the Agent Backend
+
+```bash
+sudo bash tools/shell/docker/run.sh agent-production
+```
+
 #### Start the Web Client
 
 ```bash
@@ -260,17 +267,134 @@ sudo bash tools/shell/docker/run.sh ?
 
 The Envoy configuration (`.envoy/envoy.yml`) defines two routes:
 
-| Route    | Destination | Cluster                                 | Prefix Rewrite |
-| -------- | ----------- | --------------------------------------- | -------------- |
-| `/api/*` | API backend | `api_backend` → `api-production:8080`   | `/`            |
-| `/`      | Web client  | `web_client` → `client-production:8080` | None           |
+| Route           | Destination                      | Cluster                                   | Prefix Rewrite |
+| --------------- | -------------------------------- | ----------------------------------------- | -------------- |
+| `/agent/events` | Agent events gateway (websocket) | `agent_backend` → `agent-production:8082` | `/api/events`  |
+| `/agent/*`      | Agent REST backend               | `agent_backend` → `agent-production:8079` | `/api`         |
+| `/api/events`   | API events gateway (websocket)   | `api_backend` → `api-production:8081`     | `/api/events`  |
+| `/api/*`        | API REST backend                 | `api_backend` → `api-production:8080`     | `/api`         |
+| `/`             | Web client                       | `web_client` → `client-production:8080`   | None           |
 
-### Testing the Setup
+### Testing the Setup using localhost
+
+#### Start all applications in separate teminals:
+
+1. ##### Web API
+
+```bash
+yarn start:api
+```
+
+2. ##### Agent Backend
+
+```bash
+yarn start:agent
+```
+
+3. ##### Web Client
+
+```bash
+yarn start:client
+```
+
+4. ##### Envoy Proxy
+
+First, build the container
+
+```bash
+sudo bash tools/shell/docker/build.sh envoy-local
+```
+
+Then run the container
+
+```bash
+yarn start:envoy
+```
+
+#### Verify connectivity
+
+1. ##### Web API
+
+```bash
+curl -i http://localhost:8080/
+```
+
+or open [`http://localhost:8080/`](http://localhost:8080/) in your browser
+
+2. ##### Agent Backend
+
+```bash
+curl -i http://localhost:8079/
+```
+
+or open [`http://localhost:8079/`](http://localhost:8079/) in your browser
+
+3. ##### Web Client
+
+```bash
+curl -i http://localhost:4200/
+```
+
+or open [`http://localhost:4200/`](http://localhost:4200/) in your browser
+
+4. ##### Envoy Proxy
+
+`Envoy Admin`
+
+```bash
+curl -i http://localhost:9901/
+```
+
+or open [`http://localhost:9901/`](http://localhost:9901/) in your browser
+
+`Web API`
+
+```bash
+curl -i http://localhost:8090/api/diagnostics
+```
+
+or open [`http://localhost:8090/api/diagnostics`](http://localhost:8090/api/diagnostics) in your browser
+
+`Web API OpenAPI Docs`
+
+```bash
+curl -i http://localhost:8090/api-docs
+```
+
+or open [`http://localhost:8090/api-docs`](http://localhost:8090/api-docs) in your browser
+
+`Agent Backend`
+
+```bash
+curl -i http://localhost:8090/agent/diagnostics
+```
+
+or open [`http://localhost:8090/agent/diagnostics`](http://localhost:8090/agent/diagnostics) in your browser
+
+`Agent Backend OpenAPI Docs`
+
+```bash
+curl -i http://localhost:8090/agent-docs
+```
+
+or open [`http://localhost:8090/agent-docs`](http://localhost:8090/agent-docs) in your browser
+
+`Web Client`
+
+```bash
+curl -i http://localhost:8090/
+```
+
+or open [`http://localhost:8090/`](http://localhost:8090/) in your browser
+
+### Testing the Setup using containers
+
+Run these checks after starting all containers. Requests to port `8090` go through Envoy, while port `9901` is the Envoy admin UI.
 
 #### Access the Web Client
 
 ```bash
-curl http://localhost:8090/
+curl -i http://localhost:8090/
 ```
 
 Returns the Angular UI from `client-production`.
@@ -278,32 +402,77 @@ Returns the Angular UI from `client-production`.
 #### Access the API Swagger Documentation
 
 ```bash
-curl http://localhost:8090/api/
+curl -i http://localhost:8090/api/
 ```
 
-Returns the Swagger documentation from `api-production`, redirects to `http://localhost:8090/api/index.html`.
+Returns the Swagger documentation from `api-production`, redirecting to `http://localhost:8090/api/index.html`.
 
-#### Access the Admin UI
+#### Access the Agent REST Backend
+
+```bash
+curl -i http://localhost:8090/agent/
+```
+
+Routes to `agent-production` with the `/agent` prefix rewritten to `/api`. A `404` response from the agent means routing works but the path does not exist. A `503` response from Envoy means it cannot reach the container.
+
+#### Verify the Events Websocket Routes
+
+Each command sends a websocket upgrade request. A `101 Switching Protocols` response confirms the route and upgrade work.
+
+API events gateway:
+
+```bash
+curl -i -N --max-time 5 \
+  -H "Connection: Upgrade" \
+  -H "Upgrade: websocket" \
+  -H "Sec-WebSocket-Version: 13" \
+  -H "Sec-WebSocket-Key: SGVsbG8sIHdvcmxkIQ==" \
+  http://localhost:8090/api/events
+```
+
+Agent events gateway:
+
+```bash
+curl -i -N --max-time 5 \
+  -H "Connection: Upgrade" \
+  -H "Upgrade: websocket" \
+  -H "Sec-WebSocket-Version: 13" \
+  -H "Sec-WebSocket-Key: SGVsbG8sIHdvcmxkIQ==" \
+  http://localhost:8090/agent/events
+```
+
+#### Check Cluster Endpoints in the Admin UI
+
+```bash
+curl http://localhost:9901/clusters
+```
+
+Lists each cluster and its endpoints. Confirm that `web_client`, `api_backend`, `api_events`, `agent_backend`, and `agent_events` point to `client-production:8080`, `api-production:8080`, `api-production:8081`, `agent-production:8079`, and `agent-production:8082`.
+
+#### View Envoy Statistics
 
 ```bash
 curl http://localhost:9901/stats
 ```
 
+Returns Envoy's runtime counters. Connection and request counts per cluster show whether traffic is reaching each backend.
+
 ### Container Name Resolution
 
 Inside the shared network, containers resolve each other by name:
 
-- **`api-production`** → reaches the API backend
-- **`client-production`** → reaches the web client
+- **`api-production`** → reaches the API REST backend (`8080`) and events gateway (`8081`)
+- **`agent-production`** → reaches the agent REST backend (`8079`) and events gateway (`8082`)
+- **`client-production`** → reaches the web client (`8080`)
 
-This is enabled by Envoy's **STRICT_DNS** cluster type, which performs DNS lookups using the Docker embedded DNS resolver.
+This is enabled by Envoy's **STRICT_DNS** cluster type, which performs DNS lookups using the Docker embedded DNS resolver. Envoy re-resolves these names periodically, so a container that starts after Envoy is still picked up.
 
 ### Cleanup
 
 Stop all containers:
 
 ```bash
-sudo docker stop api-production client-production envoy
+sudo docker stop api-production agent-production client-production envoy
 ```
 
 Remove the network (if no longer needed):

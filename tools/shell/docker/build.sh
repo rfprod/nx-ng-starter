@@ -20,6 +20,7 @@ declare -A APPLICATIONS=(
   ["documentation"]="documentation"
   ["elements"]="elements"
   ["envoy"]="envoy"
+  ["envoy-local"]="envoy-local"
   ["runner-ci"]="runner-ci"
   ["runner-ci-slim"]="runner-ci-slim"
 )
@@ -126,7 +127,7 @@ build_application_image() {
   ENV_NAME=$2
 
   # if application name has a suffix -e2e, or a suffix -ci, or is the base image, or the documentation app image, or the envoy image, it does not have a specific environment
-  if [[ "${APP_NAME##*"-e2e"*}" && "${APP_NAME##*"-ci"*}" && "$APP_NAME" != "base" && "$APP_NAME" != "documentation" && "$APP_NAME" != "envoy" && -z "$ENV_NAME" ]]; then
+  if [[ "${APP_NAME##*"-e2e"*}" && "${APP_NAME##*"-ci"*}" && "$APP_NAME" != "base" && "$APP_NAME" != "documentation" && "$APP_NAME" != "envoy" && "$APP_NAME" != "envoy-local" && -z "$ENV_NAME" ]]; then
     print_warning_message "Environment name was not provided."
     print_gap
 
@@ -139,7 +140,7 @@ build_application_image() {
   local IMAGE_NAME
 
   # if application name has a suffix -e2e, or a suffix -ci, or is the base image, or the documentation app image, or the envoy image, it does not have a specific environment
-  if [[ "${APP_NAME##*"-e2e"*}" && "${APP_NAME##*"runner-ci"*}" && "$APP_NAME" != "base" && "$APP_NAME" != "documentation" && "$APP_NAME" != "envoy" ]]; then
+  if [[ "${APP_NAME##*"-e2e"*}" && "${APP_NAME##*"runner-ci"*}" && "$APP_NAME" != "base" && "$APP_NAME" != "documentation" && "$APP_NAME" != "envoy" && "$APP_NAME" != "envoy-local" ]]; then
     check_environment_support "$ENV_NAME"
     IMAGE_NAME="$CONTAINER_REGISTRY":"$APP_NAME"-"$ENV_NAME""-latest"
   else
